@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOB Boss — Luxury Hair by Appointment</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Great+Vibes&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --black: #0a0a0a;
+            --black-light: #141414;
+            --pink: #ff6b9d;
+            --pink-light: #ffb8d0;
+            --pink-dark: #d44d7a;
+            --gold: #d4af37;
+            --gold-light: #f4d03f;
+            --white: #ffffff;
+            --white-soft: #f5f5f5;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Sparkle Background */
+        .sparkles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--gold);
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+            box-shadow: 0 0 10px var(--gold), 0 0 20px var(--pink);
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        /* Main Container */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 3rem 0;
+            position: relative;
+        }
+
+        .logo-main {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 60px rgba(212, 175, 55, 0.3);
+            letter-spacing: 4px;
+        }
+
+        .logo-sub {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            color: var(--pink);
+            margin-top: -1rem;
+            text-shadow: 0 0 30px rgba(255, 107, 157, 0.5);
+        }
+
+        .tagline {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            color: var(--white-soft);
+            margin-top: 1.5rem;
+            opacity: 0.8;
+        }
+
+        .crown {
+            font-size: 2rem;
+            margin-left: 1rem;
+            filter: drop-shadow(0 0 10px var(--gold));
+        }
+
+        /* Section Styling */
+        .section {
+            background: linear-gradient(135deg, rgba(20, 20, 20, 0.95) 0%, rgba(10, 10, 10, 0.98) 100%);
+            border: 1px solid rgba(255, 107, 157, 0.2);
+            border-radius: 24px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--pink), var(--gold), var(--pink), transparent);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            color: var(--pink);
+            text-align: center;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .section-title::before,
+        .section-title::after {
+            content: '✦';
+            color: var(--gold);
+            font-size: 1rem;
+        }
+
+        /* Hours Section */
+        .hours-box {
+            background: linear-gradient(135deg, rgba(255, 107, 157, 0.1) 0%, rgba(212, 175, 55, 0.05) 100%);
+            border: 1px solid rgba(255, 107, 157, 0.3);
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .hours-label {
+            font-family: 'Playfair Display', serif;
+            font-size: 0.875rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--pink);
+            margin-bottom: 0.5rem;
+        }
+
+        .hours-main {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2rem;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+        }
+
+        .hours-time {
+            font-size: 1.25rem;
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .early-hours {
+            background: linear-gradient(90deg, var(--pink-dark), var(--pink));
+            color: var(--white);
+            padding: 0.75rem 1.5rem;
+            border-radius: 30px;
+            margin-top: 1rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .service-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 107, 157, 0.15);
+            border-radius: 12px;
+            padding: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .service-item:hover {
+            background: rgba(255, 107, 157, 0.1);
+            border-color: var(--pink);
+            transform: translateY(-2px);
+        }
+
+        .service-item.selected {
+            background: rgba(255, 107, 157, 0.2);
+            border-color: var(--pink);
+            box-shadow: 0 0 20px rgba(255, 107, 157, 0.3);
+        }
+
+        .service-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .service-name {
+            font-weight: 500;
+            color: var(--white);
+        }
+
+        /* Calendar Section */
+        .calendar-container {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 16px;
+            padding: 1.5rem;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .month-year {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--gold);
+        }
+
+        .calendar-nav {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .nav-btn {
+            width: 36px;
+            height: 36px;
+            border: 1px solid rgba(255, 107, 157, 0.3);
+            background: transparent;
+            color: var(--pink);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-btn:hover {
+            background: var(--pink);
+            color: var(--black);
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.5rem;
+        }
+
+        .day-label {
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--pink);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 0.5rem;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 107, 157, 0.1);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.875rem;
+        }
+
+        .calendar-day:hover:not(.disabled) {
+            background: rgba(255, 107, 157, 0.15);
+            border-color: var(--pink);
+        }
+
+        .calendar-day.selected {
+            background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+            border-color: var(--pink);
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        .calendar-day.disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .calendar-day.today {
+            border-color: var(--gold);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Time Slots */
+        .time-slots {
+            margin-top: 1.5rem;
+        }
+
+        .time-label {
+            font-size: 0.875rem;
+            color: var(--pink);
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .slots-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 0.5rem;
+        }
+
+        .time-slot {
+            padding: 0.75rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 107, 157, 0.2);
+            border-radius: 8px;
+            text-align: center;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .time-slot:hover:not(.disabled) {
+            background: rgba(255, 107, 157, 0.15);
+            border-color: var(--pink);
+        }
+
+        .time-slot.selected {
+            background: linear-gradient(135deg, var(--gold), #b8941f);
+            border-color: var(--gold);
+            color: var(--black);
+            font-weight: 600;
+        }
+
+        .time-slot.disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            text-decoration: line-through;
+        }
+
+        /* Booking Form */
+        .booking-form {
+            display: grid;
+            gap: 1.25rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-label {
+            font-size: 0.875rem;
+            color: var(--pink);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-input {
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 107, 157, 0.2);
+            border-radius: 12px;
+            color: var(--white);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--pink);
+            background: rgba(255, 107, 157, 0.05);
+        }
+
+        .form-input::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        /* Submit Button */
+        .submit-btn {
+            width: 100%;
+            padding: 1.25rem;
+            background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+            border: none;
+            border-radius: 12px;
+            color: var(--white);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.125rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.4);
+        }
+
+        /* Info Section */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .info-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .info-content h4 {
+            font-size: 0.875rem;
+            color: var(--pink);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.25rem;
+        }
+
+        .info-content p {
+            font-size: 0.9rem;
+            color: var(--white-soft);
+            line-height: 1.5;
+        }
+
+        /* Walk-ins Banner */
+        .walkins-banner {
+            background: linear-gradient(90deg, transparent, rgba(255, 107, 157, 0.1), transparent);
+            text-align: center;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .walkins-text {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            color: var(--pink);
+            text-shadow: 0 0 30px rgba(255, 107, 157, 0.5);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 3rem 0;
+            border-top: 1px solid rgba(255, 107, 157, 0.2);
+            margin-top: 2rem;
+        }
+
+        .contact-phone {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--gold);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: all 0.3s;
+        }
+
+        .contact-phone:hover {
+            color: var(--gold-light);
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        }
+
+        .footer-note {
+            font-size: 0.875rem;
+            color: var(--pink);
+            margin-top: 1rem;
+            font-style: italic;
+        }
+
+        /* Confirmation Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: linear-gradient(135deg, var(--black-light), var(--black));
+            border: 2px solid var(--pink);
+            border-radius: 24px;
+            padding: 3rem;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            transform: scale(0.9);
+            transition: transform 0.3s;
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1);
+        }
+
+        .modal-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .modal h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--pink);
+            margin-bottom: 1rem;
+        }
+
+        .modal p {
+            color: var(--white-soft);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-btn {
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+            border: none;
+            border-radius: 8px;
+            color: var(--white);
+            font-family: inherit;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 1rem; }
+            .section { padding: 1.5rem; }
+            .form-row { grid-template-columns: 1fr; }
+            .services-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sparkle Background -->
+    <div class="sparkles" id="sparkles"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-main">BOB</div>
+            <div class="logo-sub">Boss<span class="crown">👑</span></div>
+            <div class="tagline">Hair by Appointment</div>
+        </header>
+
+        <!-- Hours Section -->
+        <section class="section">
+            <div class="hours-box">
+                <div class="hours-label">✦ Hours ✦</div>
+                <div class="hours-main">Tuesday - Saturday</div>
+                <div class="hours-time">9:00 AM - 6:30 PM</div>
+                <div class="early-hours">
+                    ✨ Early Appointments Available: 7:00 AM — Must Be Discussed ✨
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="section">
+            <h2 class="section-title">Select Your Service</h2>
+            <div class="services-grid" id="servicesGrid">
+                <div class="service-item" data-service="Ponytails">
+                    <div class="service-icon">💇‍♀️</div>
+                    <div class="service-name">Ponytails</div>
+                </div>
+                <div class="service-item" data-service="Closures">
+                    <div class="service-icon">✨</div>
+                    <div class="service-name">Closures</div>
+                </div>
+                <div class="service-item" data-service="Wig Install">
+                    <div class="service-icon">👑</div>
+                    <div class="service-name">Wig Install</div>
+                </div>
+                <div class="service-item" data-service="SEW-INS">
+                    <div class="service-icon">🪡</div>
+                    <div class="service-name">SEW-INS</div>
+                </div>
+                <div class="service-item" data-service="Basic Weaves">
+                    
+                        <div class="service-icon">🌸</div>
+                    <div class="service-name">Basic Weaves</div>
+                </div>
+                <div class="service-item" data-service="Quick Styles">
+                    <div class="service-icon">⚡</div>
+                    <div class="service-name">Quick Styles</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calendar Section -->
+        <section class="section">
+            <h2 class="section-title">Book Your Appointment</h2>
+            
+            <div class="calendar-container">
+                <div class="calendar-header">
+                    <div class="month-year">April 2026</div>
+                    <div class="calendar-nav">
+                        <button class="nav-btn" onclick="changeMonth(-1)">◀</button>
+                        <button class="nav-btn" onclick="changeMonth(1)">▶</button>
+                    </div>
+                </div>
+
+                <div class="calendar-grid" id="calendarGrid">
+                    <!-- Days will be generated by JS -->
+                </div>
+
+                <div class="time-slots" id="timeSlots" style="display: none;">
+                    <div class="time-label">Select Time</div>
+                    <div class="slots-grid" id="slotsGrid">
+                        <!-- Time slots generated by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Booking Form -->
+        <section class="section">
+            <h2 class="section-title">Your Information</h2>
+            
+            <form class="booking-form" id="bookingForm" onsubmit="submitBooking(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">First Name *</label>
+                        <input type="text" class="form-input" name="firstName" required placeholder="Your first name">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Last Name *</label>
+                        <input type="text" class="form-input" name="lastName" required placeholder="Your last name">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Phone Number *</label>
+                        <input type="tel" class="form-input" name="phone" required placeholder="(404) 220-4105">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email Address *</label>
+                        <input type="email" class="form-input" name="email" required placeholder="your@email.com">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Special Requests / Notes</label>
+                    <input type="text" class="form-input" name="notes" placeholder="Any special requests or hair details...">
+                </div>
+
+                <input type="hidden" name="service" id="selectedService">
+                <input type="hidden" name="date" id="selectedDate">
+                <input type="hidden" name="time" id="selectedTime">
+
+                <button type="submit" class="submit-btn">✨ Book Your Appointment ✨</button>
+            </form>
+        </section>
+
+        <!-- Walk-ins Banner -->
+        <div class="walkins-banner">
+            <div class="walkins-text">Walk-Ins Welcome!</div>
+        </div>
+
+        <!-- Info Section -->
+        <section class="section">
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-icon">🆔</div>
+                    <div class="info-content">
+                        <h4>ID Required</h4>
+                        <p>Identification must be shown before appointment is confirmed</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">📍</div>
+                    <div class="info-content">
+                        <h4>Location</h4>
+                        <p>Northside of Houston, TX 77073</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">💬</div>
+                    <div class="info-content">
+                        <h4>Texting Available</h4>
+                        <p>Text us for quick questions and availability</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <a href="tel:404-220-4105" class="contact-phone">
+                📞 404-220-4105
+            </a>
+            <div class="footer-note">Texting Available ✦ Walk-Ins Welcome</div>
+        </footer>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal">
+            <div class="modal-icon">👑✨</div>
+            <h2>Booking Request Received!</h2>
+            <p>Thank you for choosing BOB Boss! Your appointment request has been submitted. Please bring your ID to your appointment. You'll receive a confirmation text shortly.</p>
+            <button class="modal-btn" onclick="closeModal()">Perfect! ✨</button>
+        </div>
+    </div>
+
+    <script>
+        // Generate sparkles
+        function createSparkles() {
+            const container = document.getElementById('sparkles');
+            for (let i = 0; i < 50; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.top = Math.random() * 100 + '%';
+                sparkle.style.animationDelay = Math.random() * 3 + 's';
+                sparkle.style.animationDuration = (2 + Math.random() * 2) + 's';
+                container.appendChild(sparkle);
+            }
+        }
+
+        createSparkles();
+
+        // Service selection
+        let selectedService = '';
+        document.querySelectorAll('.service-item').forEach(item => {
+            item.addEventListener('click', () => {
+                document.querySelectorAll('.service-item').forEach(i => i.classList.remove('selected'));
+                item.classList.add('selected');
+                selectedService = item.dataset.service;
+                document.getElementById('selectedService').value = selectedService;
+            });
+        });
+
+        // Calendar generation
+        const currentMonth = 3; // April (0-indexed)
+        const currentYear = 2026;
+        let selectedDate = null;
+        let selectedTime = null;
+
+        function generateCalendar() {
+            const grid = document.getElementById('calendarGrid');
+            const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            
+            // Day labels
+            days.forEach(day => {
+                const label = document.createElement('div');
+                label.className = 'day-label';
+                label.textContent = day;
+                grid.appendChild(label);
+            });
+
+            // Get first day of April 2026 and total days
+            const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+            const totalDays = new Date(currentYear, currentMonth + 1, 0).getDate();
+            const today = new Date();
+
+            // Empty cells before first day
+            for (let i = 0; i < firstDay; i++) {
+                const empty = document.createElement('div');
+                grid.appendChild(empty);
+            }
+
+            // Days
+            for (let day = 1; day <= totalDays; day++) {
+                const cell = document.createElement('div');
+                cell.className = 'calendar-day';
+                cell.textContent = day;
+                
+                const date = new Date(currentYear, currentMonth, day);
+                const dayOfWeek = date.getDay();
+                
+                // Disable Sundays and past dates
+                const isPast = date < new Date(today.getFullYear(), today.getMonth(), today.getDate());
+                const isSunday = dayOfWeek === 0;
+                
+                if (isPast || isSunday) {
+                    cell.classList.add('disabled');
+                } else {
+                    cell.addEventListener('click', () => selectDate(day, cell));
+                }
+
+                // Highlight today
+                if (date.toDateString() === today.toDateString()) {
+                    cell.classList.add('today');
+                }
+
+                grid.appendChild(cell);
+            }
+        }
+
+        function selectDate(day, element) {
+            document.querySelectorAll('.calendar-day').forEach(el => el.classList.remove('selected'));
+            element.classList.add('selected');
+            selectedDate = `${currentYear}-04-${day.toString().padStart(2, '0')}`;
+            document.getElementById('selectedDate').value = selectedDate;
+            
+            // Show time slots
+            showTimeSlots();
+        }
+
+        function showTimeSlots() {
+            const container = document.getElementById('timeSlots');
+            const grid = document.getElementById('slotsGrid');
+            
+            container.style.display = 'block';
+            grid.innerHTML = '';
+            
+            const times = [
+                '9:00 AM', '10:00 AM', '11:00 AM', '12:00 PM',
+                '1:00 PM', '2:00 PM', '3:00 PM', '4:00 PM', '5:00 PM'
+            ];
+            
+            times.forEach(time => {
+                const slot = document.createElement('div');
+                slot.className = 'time-slot';
+                slot.textContent = time;
+                slot.addEventListener('click', () => selectTime(time, slot));
+                grid.appendChild(slot);
+            });
+            
+            container.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function selectTime(time, element) {
+            document.querySelectorAll('.time-slot').forEach(el => el.classList.remove('selected'));
+            element.classList.add('selected');
+            selectedTime = time;
+            document.getElementById('selectedTime').value = time;
+        }
+
+        function changeMonth(direction) {
+            // For demo, just April 2026
+            alert('Currently booking for April 2026 only. More months coming soon! ✨');
+        }
+
+        function submitBooking(e) {
+            e.preventDefault();
+            
+            if (!selectedService) {
+                alert('Please select a service first ✨');
+                return;
+            }
+            if (!selectedDate) {
+                alert('Please select a date ✨');
+                return;
+            }
+            if (!selectedTime) {
+                alert('Please select a time ✨');
+                return;
+            }
+            
+            // Show confirmation
+            document.getElementById('modal').classList.add('active');
+            
+            // In production, send to backend
+            const formData = new FormData(e.target);
+            console.log('Booking:', {
+                service: selectedService,
+                date: selectedDate,
+                time: selectedTime,
+                name: formData.get('firstName') + ' ' + formData.get('lastName'),
+                phone: formData.get('phone'),
+                email: formData.get('email'),
+                notes: formData.get('notes')
+            });
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+            // Reset form
+            document.getElementById('bookingForm').reset();
+            document.querySelectorAll('.selected').forEach(el => el.classList.remove('selected'));
+            selectedService = '';
+            selectedDate = null;
+            selectedTime = null;
+            document.getElementById('timeSlots').style.display = 'none';
+        }
+
+        // Initialize calendar
+        generateCalendar();
+    </script>
+</body>
+</html>
